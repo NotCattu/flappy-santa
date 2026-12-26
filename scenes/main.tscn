@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://c7f8tupyfns3s" path="res://icon.svg" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://u333wsjow23y" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://drjk1s83j31xl" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://by7eiqt61h1bv" path="res://good_sky (1).png" id="3_tefeu"]
+[ext_resource type="Texture2D" uid="uid://cde2c6422yjka" path="res://good_ceiling (1).png" id="5_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://350ja0w22231" path="res://good_floor (1).png" id="6_tipki"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sugp2"]
 texture = ExtResource("1_0wfyh")
@@ -16,8 +19,11 @@ texture_region_size = Vector2i(64, 64)
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_sugp2")
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sugp2"]
+load_path = "res://.godot/imported/tiles.png-20e12ed313f9b52ca4483ea23302e684.ctex"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
-size = Vector2(3000, 64)
+size = Vector2(6989, 64)
 
 [node name="main" type="Node" unique_id=1473913470]
 script = ExtResource("1_sugp2")
@@ -30,6 +36,16 @@ repeat_times = 3
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAARAAAAAAAAAAAAAAARAAkAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_0wfyh")
 
+[node name="Tiles" type="Sprite2D" parent="Parallax2D" unique_id=1195328620]
+position = Vector2(749.99994, 319.5)
+scale = Vector2(6.0208325, 8.109375)
+texture = SubResource("CompressedTexture2D_sugp2")
+
+[node name="GoodSky(1)" type="Sprite2D" parent="Parallax2D" unique_id=1106758860]
+position = Vector2(669.4998, 327.5)
+scale = Vector2(26.046871, 9.078124)
+texture = ExtResource("3_tefeu")
+
 [node name="Player" parent="." unique_id=715700165 instance=ExtResource("1_o5qli")]
 position = Vector2(0, 320)
 
@@ -40,8 +56,13 @@ position = Vector2(0, 32)
 shape = SubResource("RectangleShape2D_0wfyh")
 
 [node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=1427477835]
-position = Vector2(0, 608)
+position = Vector2(1994.5, 608)
 shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="GoodCeiling(1)" type="Sprite2D" parent="Borders" unique_id=1766586497]
+position = Vector2(-1036, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=317042232]
 
@@ -59,9 +80,216 @@ horizontal_alignment = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 32.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "press space to jump!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="GoodCeiling(1)" type="Sprite2D" parent="UI" unique_id=1193955971]
+visible = false
+position = Vector2(238, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)" type="Sprite2D" parent="." unique_id=232007278]
+position = Vector2(-781, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)2" type="Sprite2D" parent="." unique_id=199155096]
+position = Vector2(-525, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)3" type="Sprite2D" parent="." unique_id=92476857]
+position = Vector2(-270, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)4" type="Sprite2D" parent="." unique_id=1217027815]
+position = Vector2(-16, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)5" type="Sprite2D" parent="." unique_id=2032451540]
+position = Vector2(239, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)6" type="Sprite2D" parent="." unique_id=1398544208]
+position = Vector2(484, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)7" type="Sprite2D" parent="." unique_id=1043525997]
+position = Vector2(762, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)8" type="Sprite2D" parent="." unique_id=350413786]
+position = Vector2(716, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)9" type="Sprite2D" parent="." unique_id=2067076168]
+position = Vector2(1012, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)10" type="Sprite2D" parent="." unique_id=1938171111]
+position = Vector2(1236, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)11" type="Sprite2D" parent="." unique_id=636004702]
+position = Vector2(1461, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)12" type="Sprite2D" parent="." unique_id=957108310]
+position = Vector2(1685, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)13" type="Sprite2D" parent="." unique_id=1831954768]
+position = Vector2(1897, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)14" type="Sprite2D" parent="." unique_id=345333114]
+position = Vector2(2115, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)15" type="Sprite2D" parent="." unique_id=707526298]
+position = Vector2(2343, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)16" type="Sprite2D" parent="." unique_id=423549724]
+position = Vector2(2588, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)17" type="Sprite2D" parent="." unique_id=1503942839]
+position = Vector2(2828, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)18" type="Sprite2D" parent="." unique_id=682102635]
+position = Vector2(3082, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodCeiling(1)19" type="Sprite2D" parent="." unique_id=232940692]
+position = Vector2(3333, 32)
+scale = Vector2(4, 1)
+texture = ExtResource("5_o6xl0")
+
+[node name="GoodFloor(1)" type="Sprite2D" parent="." unique_id=1229138610]
+position = Vector2(-1114, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)4" type="Sprite2D" parent="." unique_id=713054894]
+position = Vector2(-606, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)3" type="Sprite2D" parent="." unique_id=1359080702]
+position = Vector2(-352, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)2" type="Sprite2D" parent="." unique_id=189957235]
+position = Vector2(-862, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)11" type="Sprite2D" parent="." unique_id=1268177211]
+position = Vector2(906, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)12" type="Sprite2D" parent="." unique_id=2085047440]
+position = Vector2(1155, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)13" type="Sprite2D" parent="." unique_id=46093345]
+position = Vector2(1402, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)14" type="Sprite2D" parent="." unique_id=1271350795]
+position = Vector2(1645, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)15" type="Sprite2D" parent="." unique_id=1167252406]
+position = Vector2(1887, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)16" type="Sprite2D" parent="." unique_id=1881625737]
+position = Vector2(2128, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)17" type="Sprite2D" parent="." unique_id=487600713]
+position = Vector2(2371, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)18" type="Sprite2D" parent="." unique_id=1815891812]
+position = Vector2(2618, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)19" type="Sprite2D" parent="." unique_id=1553624813]
+position = Vector2(3110, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)21" type="Sprite2D" parent="." unique_id=2050568570]
+position = Vector2(3353, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)20" type="Sprite2D" parent="." unique_id=156779029]
+position = Vector2(2857, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)6" type="Sprite2D" parent="." unique_id=285941300]
+position = Vector2(151, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)7" type="Sprite2D" parent="." unique_id=1374138445]
+position = Vector2(151, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)5" type="Sprite2D" parent="." unique_id=1195453447]
+position = Vector2(-98, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)9" type="Sprite2D" parent="." unique_id=297778204]
+position = Vector2(658, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)8" type="Sprite2D" parent="." unique_id=854041894]
+position = Vector2(407, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
+
+[node name="GoodFloor(1)10" type="Sprite2D" parent="." unique_id=318982943]
+position = Vector2(407, 608)
+scale = Vector2(4, 1)
+texture = ExtResource("6_tipki")
