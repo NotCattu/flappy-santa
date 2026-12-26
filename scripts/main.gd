@@ -20,10 +20,23 @@ var can_restart = false #NEW
 @onready var message_label = $UI/MessageLabel #NEW
 
 func _ready() -> void: #NEW
+	for edge in [["res://good_ceiling (1).png", 32], ["res://good_floor (1).png", 608]]:
+		var s := Sprite2D.new()
+		s.texture = load(edge[0])
+		s.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		s.region_enabled = true
+		s.region_rect = Rect2(0, 0, 4096, 64)
+		s.position.y = edge[1]
+		$Borders.add_child(s)
+	$Parallax2D.repeat_size.x = $Parallax2D/TileMapLayer.get_used_rect().size.x * 64
+	$Parallax2D.repeat_times = 3
 	player.died.connect(_on_player_died)
 	#whenever the player emits "died", run the function at the bottom of this script
 
 func _process(_delta: float) -> void:
+	for s in $Borders.get_children():
+		if s is Sprite2D:
+			s.region_rect.position.x = player.position.x
 	borders.position.x = player.position.x
 
 	#hide the "press space" message as soon as santa takes off (NEW)
@@ -52,10 +65,19 @@ func spawn_icicles(x: float) -> void:
 func _on_scored() -> void: #NEW
 	score += 1
 	score_label.text = str(score)
+	player.set("SPEED", player.get("SPEED") + 10)
 
 func _on_player_died() -> void: #NEW
 	game_over = true
-	message_label.text = "Ohh NO THE REINDEER ARE NOT IMPRESED :(\nPLEASE TRY AGAIN"
+	message_label.text = "Ohh NO THE REINDEER ARE NOT IMPRESSED :(\nPLEASE TRY AGAIN"
+	var best := 0
+	if FileAccess.file_exists("user://best.save"):
+		best = FileAccess.open("user://best.save", FileAccess.READ).get_32()
+	if score > best:
+		best = score
+		FileAccess.open("user://best.save", FileAccess.WRITE).store_32(best)
+	message_label.text += "\nbest: " + str(best)
+	
 	message_label.show()
 	await get_tree().create_timer(0.5).timeout
 	#"await" pauses this function for half a second so you can't instantly restart

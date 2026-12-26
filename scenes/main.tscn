@@ -19,11 +19,8 @@ texture_region_size = Vector2i(64, 64)
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_sugp2")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sugp2"]
-load_path = "res://.godot/imported/tiles.png-20e12ed313f9b52ca4483ea23302e684.ctex"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
-size = Vector2(6989, 64)
+size = Vector2(4224.25, 64)
 
 [node name="main" type="Node" unique_id=1473913470]
 script = ExtResource("1_sugp2")
@@ -36,11 +33,6 @@ repeat_times = 3
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAARAAAAAAAAAAAAAAARAAkAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_0wfyh")
 
-[node name="Tiles" type="Sprite2D" parent="Parallax2D" unique_id=1195328620]
-position = Vector2(749.99994, 319.5)
-scale = Vector2(6.0208325, 8.109375)
-texture = SubResource("CompressedTexture2D_sugp2")
-
 [node name="GoodSky(1)" type="Sprite2D" parent="Parallax2D" unique_id=1106758860]
 position = Vector2(669.4998, 327.5)
 scale = Vector2(26.046871, 9.078124)
@@ -52,11 +44,11 @@ position = Vector2(0, 320)
 [node name="Borders" type="StaticBody2D" parent="." unique_id=1528695643]
 
 [node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=1376769686]
-position = Vector2(0, 32)
+position = Vector2(1090.75, 32)
 shape = SubResource("RectangleShape2D_0wfyh")
 
 [node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=1427477835]
-position = Vector2(1994.5, 608)
+position = Vector2(1702.875, 608)
 shape = SubResource("RectangleShape2D_0wfyh")
 
 [node name="GoodCeiling(1)" type="Sprite2D" parent="Borders" unique_id=1766586497]
